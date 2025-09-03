@@ -1,0 +1,180 @@
+/* -----------------------------------------------------------
+   RESPONSIVE TWEAKS – appended to main.css
+----------------------------------------------------------- */
+
+/* Fluid type scale */
+html {
+  font-size: clamp(14px, 1.4vw + 1rem, 16px);
+}
+
+/* Remove horizontal scroll caused by fixed-width kids */
+body {
+  overflow-x: hidden;
+}
+
+/* ---------- NAVBAR ---------- */
+@media (max-width: 1024px) {
+  #Navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  #Navbar .logo-container {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  #Navbar form {
+    width: 100% !important;   /* override w-[450px] */
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  #Navbar .flex.items-center.gap-3 {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- CATEGORY BAR ---------- */
+#Category {
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+#Category a {
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+
+/* ---------- FEATURED CAROUSEL ---------- */
+@media (max-width: 768px) {
+  .featured-news-card {
+    height: 60vh;
+    min-height: 320px;
+  }
+
+  .card-detail .font-bold.text-4xl {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .prevNextButtons {
+    margin-bottom: 1rem;
+  }
+}
+
+/* ---------- GRID SECTIONS ---------- */
+@media (max-width: 1024px) {
+  .grid-cols-3,
+  .grid-cols-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-cols-3,
+  .grid-cols-6 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- ENTERTAINMENT / BUSINESS / AUTOMOTIVE LAYOUT ---------- */
+@media (max-width: 1024px) {
+  #Latest-entertainment > .flex,
+  #Latest-business > .flex,
+  #Latest-automotive > .flex {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .custom-scrollbar {
+    height: auto;
+    max-height: 424px;
+    width: 100%;
+  }
+}
+
+/* ---------- AD BANNER ---------- */
+@media (max-width: 960px) {
+  #Advertisement a > div {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 900 / 120;
+  }
+}
+
+/* ---------- SCROLLBAR FIXES ON MOBILE ---------- */
+@media (hover: none) {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+/* ---------- UTILITY ---------- */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* -------------------------------------------------------------
+   GLOBAL RESPONSIVE FIXES – append to main.css
+------------------------------------------------------------- */
+
+/* 1. Fluid root font-size */
+html{ font-size:clamp(14px,1.4vw+1rem,16px); }
+
+/* 2. Prevent horizontal scroll */
+body{ overflow-x:hidden; }
+
+/* 3. Navbar stacks on narrow screens */
+@media (max-width:1024px){
+  #Navbar{ flex-direction:column; align-items:stretch; gap:1rem; }
+  #Navbar .logo-container{ justify-content:space-between; flex-wrap:wrap; }
+  #Navbar form{ width:100% !important; max-width:100%; }
+}
+@media (max-width:640px){
+  #Navbar .flex.items-center.gap-3{ width:100%; justify-content:space-between; }
+}
+
+/* 4. Category bar wraps */
+#Category{ flex-wrap:wrap; gap:.5rem 1rem; }
+#Category a{ font-size:.875rem; padding:.5rem 1rem; }
+
+/* 5. Hero / cover images scale */
+@media (max-width:768px){
+  header .h-\[500px\]{ height:auto; aspect-ratio:16/9; }
+  #Title{ font-size:clamp(1.5rem,4vw+1rem,2.875rem); line-height:1.3; }
+}
+
+/* 6. Grids collapse gracefully */
+.grid-cols-3,
+#content-cards,
+#search-cards{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:1024px){
+  .grid-cols-3,
+  #content-cards,
+  #search-cards{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px){
+  .grid-cols-3,
+  #content-cards,
+  #search-cards{ grid-template-columns:1fr; }
+}
+
+/* 7. Details page: article + sidebar stack */
+@media (max-width:1024px){
+  #Article-container{ flex-direction:column; gap:2rem; }
+  .side-bar{ width:100%; max-width:100%; }
+}
+
+/* 8. Advertisement banners scale */
+#Advertisement a > div,
+.ads a > img{ width:100%; height:auto; max-width:900px; }
+
+/* 9. Search form on searchPage */
+@media (max-width:640px){
+  #heading form label{ width:100%; max-width:500px; }
+}
